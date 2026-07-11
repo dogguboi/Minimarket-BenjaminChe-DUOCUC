@@ -1,0 +1,131 @@
+{
+  "info": {
+    "name": "MiniMarket Plus - OpenAPI + HATEOAS",
+    "description": "Colección para probar los endpoints del backend MiniMarket Plus. Autenticación HTTP Basic (admin / admin123) heredada a nivel de colección.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      { "key": "username", "value": "admin", "type": "string" },
+      { "key": "password", "value": "admin123", "type": "string" }
+    ]
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" }
+  ],
+  "item": [
+    {
+      "name": "Productos",
+      "item": [
+        {
+          "name": "Listar productos",
+          "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/productos", "host": ["{{baseUrl}}"], "path": ["api","productos"] } }
+        },
+        {
+          "name": "Obtener producto por ID",
+          "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/productos/1", "host": ["{{baseUrl}}"], "path": ["api","productos","1"] } }
+        },
+        {
+          "name": "Crear producto",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "body": { "mode": "raw", "raw": "{\n  \"nombre\": \"Galletas Soda\",\n  \"precio\": 990.0,\n  \"stock\": 80,\n  \"categoria\": { \"id\": 2 }\n}" },
+            "url": { "raw": "{{baseUrl}}/api/productos", "host": ["{{baseUrl}}"], "path": ["api","productos"] }
+          }
+        },
+        {
+          "name": "Actualizar producto",
+          "request": {
+            "method": "PUT",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "body": { "mode": "raw", "raw": "{\n  \"nombre\": \"Coca-Cola 1.5L (oferta)\",\n  \"precio\": 1290.0,\n  \"stock\": 45,\n  \"categoria\": { \"id\": 1 }\n}" },
+            "url": { "raw": "{{baseUrl}}/api/productos/1", "host": ["{{baseUrl}}"], "path": ["api","productos","1"] }
+          }
+        },
+        {
+          "name": "Eliminar producto",
+          "request": { "method": "DELETE", "url": { "raw": "{{baseUrl}}/api/productos/2", "host": ["{{baseUrl}}"], "path": ["api","productos","2"] } }
+        }
+      ]
+    },
+    {
+      "name": "Categorias",
+      "item": [
+        { "name": "Listar categorias", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/categorias", "host": ["{{baseUrl}}"], "path": ["api","categorias"] } } },
+        { "name": "Obtener categoria por ID", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/categorias/1", "host": ["{{baseUrl}}"], "path": ["api","categorias","1"] } } },
+        {
+          "name": "Crear categoria",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "body": { "mode": "raw", "raw": "{\n  \"nombre\": \"Limpieza\"\n}" },
+            "url": { "raw": "{{baseUrl}}/api/categorias", "host": ["{{baseUrl}}"], "path": ["api","categorias"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Carrito",
+      "item": [
+        { "name": "Listar carrito", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/carrito", "host": ["{{baseUrl}}"], "path": ["api","carrito"] } } },
+        { "name": "Obtener item por ID", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/carrito/1", "host": ["{{baseUrl}}"], "path": ["api","carrito","1"] } } },
+        {
+          "name": "Agregar producto al carrito",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "body": { "mode": "raw", "raw": "{\n  \"usuario\": { \"id\": 2 },\n  \"producto\": { \"id\": 1 },\n  \"cantidad\": 3\n}" },
+            "url": { "raw": "{{baseUrl}}/api/carrito", "host": ["{{baseUrl}}"], "path": ["api","carrito"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Inventario",
+      "item": [
+        { "name": "Listar movimientos", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/inventario", "host": ["{{baseUrl}}"], "path": ["api","inventario"] } } },
+        { "name": "Obtener movimiento por ID", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/inventario/1", "host": ["{{baseUrl}}"], "path": ["api","inventario","1"] } } },
+        {
+          "name": "Registrar movimiento",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "body": { "mode": "raw", "raw": "{\n  \"producto\": { \"id\": 1 },\n  \"cantidad\": 20,\n  \"tipoMovimiento\": \"Salida\",\n  \"fechaMovimiento\": \"2025-06-01T10:00:00.000+00:00\"\n}" },
+            "url": { "raw": "{{baseUrl}}/api/inventario", "host": ["{{baseUrl}}"], "path": ["api","inventario"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Usuarios",
+      "item": [
+        { "name": "Listar usuarios", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/usuarios", "host": ["{{baseUrl}}"], "path": ["api","usuarios"] } } },
+        { "name": "Obtener usuario por ID", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/usuarios/1", "host": ["{{baseUrl}}"], "path": ["api","usuarios","1"] } } },
+        {
+          "name": "Crear usuario",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "body": { "mode": "raw", "raw": "{\n  \"username\": \"vendedor1\",\n  \"password\": \"clave123\"\n}" },
+            "url": { "raw": "{{baseUrl}}/api/usuarios", "host": ["{{baseUrl}}"], "path": ["api","usuarios"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Ventas",
+      "item": [
+        { "name": "Listar ventas", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/ventas", "host": ["{{baseUrl}}"], "path": ["api","ventas"] } } },
+        { "name": "Obtener venta por ID", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/ventas/1", "host": ["{{baseUrl}}"], "path": ["api","ventas","1"] } } }
+      ]
+    },
+    {
+      "name": "Publico",
+      "item": [
+        { "name": "Saludo publico (sin auth)", "request": { "auth": { "type": "noauth" }, "method": "GET", "url": { "raw": "{{baseUrl}}/public/hola", "host": ["{{baseUrl}}"], "path": ["public","hola"] } } }
+      ]
+    }
+  ]
+}
